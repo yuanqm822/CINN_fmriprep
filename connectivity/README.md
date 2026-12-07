@@ -32,6 +32,21 @@ For each run it:
 It needs fMRIPrep outputs in `MNI152NLin2009cAsym:res-2`, which the default
 `OUTPUT_SPACES` in `run_fmriprep.sh` already produces.
 
+## Using the environment in Jupyter (optional)
+
+`nilearn/1.0` includes `ipykernel`, so you can use it as a Jupyter kernel (for
+example in Jupyter on RACC or VS Code connected to RACC). Register it once:
+
+```bash
+module load nilearn/1.0
+python -m ipykernel install --user --name cinn-nilearn --display-name "CINN Nilearn 1.0" \
+    --env TEMPLATEFLOW_HOME /software/CINN/templateflow --env TEMPLATEFLOW_AUTOUPDATE false
+```
+
+Then choose **CINN Nilearn 1.0** as the kernel. To remove it:
+`jupyter kernelspec uninstall cinn-nilearn` (or delete
+`~/.local/share/jupyter/kernels/cinn-nilearn`).
+
 ## Step 1: motion quality control
 
 Before computing connectomes, check which runs pass the motion criteria used by
